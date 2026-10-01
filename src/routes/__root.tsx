@@ -16,6 +16,7 @@ import { App as CapacitorApp } from "@capacitor/app";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import IntroImage from "../components/IntroImage";
+import title_logo from "../assets/Premium MNP Mosque Logo.png";
 
 function NotFoundComponent() {
   return (
@@ -130,6 +131,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
 
     links: [
+      {
+        rel: "icon",
+        href: title_logo,
+      },
       {
         rel: "preconnect",
         href: "https://fonts.googleapis.com",
