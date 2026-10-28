@@ -136,7 +136,7 @@ const rakaatData = [
     after: 4,
     afterLabel: "Sunnat Mu'akkadah",
     nafl: 2,
-    naflLabel: "Sunnat",
+    naflLabel: "Nafl",
     witr: "-",
     naflAfter: 2,
     total: 14,
