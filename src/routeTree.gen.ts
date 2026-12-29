@@ -9,27 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AdminRouteImport } from './routes/_admin'
+import { Route as PublicRouteImport } from './routes/_public'
 import { Route as PublicIndexRouteImport } from './routes/_public.index'
-import { Route as AdminLoginRouteImport } from './routes/admin.login'
-import { Route as PublicPrayerTimesRouteImport } from './routes/_public.prayer-times'
-import { Route as PublicMonthlyTimetableRouteImport } from './routes/_public.monthly-timetable'
-import { Route as PublicGalleryRouteImport } from './routes/_public.gallery'
-import { Route as PublicEventsRouteImport } from './routes/_public.events'
 import { Route as PublicAnnouncementsRouteImport } from './routes/_public.announcements'
+import { Route as PublicEventsRouteImport } from './routes/_public.events'
+import { Route as PublicGalleryRouteImport } from './routes/_public.gallery'
+import { Route as PublicMonthlyTimetableRouteImport } from './routes/_public.monthly-timetable'
+import { Route as PublicPrayerTimesRouteImport } from './routes/_public.prayer-times'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminAdministratorIndexRouteImport } from './routes/_admin.administrator.index'
-import { Route as AdminAdministratorPrayerTimesRouteImport } from './routes/_admin.administrator.prayer-times'
-import { Route as AdminAdministratorGalleryRouteImport } from './routes/_admin.administrator.gallery'
-import { Route as AdminAdministratorEventsRouteImport } from './routes/_admin.administrator.events'
 import { Route as AdminAdministratorAnnouncementsRouteImport } from './routes/_admin.administrator.announcements'
+import { Route as AdminAdministratorEventsRouteImport } from './routes/_admin.administrator.events'
+import { Route as AdminAdministratorGalleryRouteImport } from './routes/_admin.administrator.gallery'
+import { Route as AdminAdministratorPrayerTimesRouteImport } from './routes/_admin.administrator.prayer-times'
 
-const PublicRoute = PublicRouteImport.update({
-  id: '/_public',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminRoute = AdminRouteImport.update({
   id: '/_admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicRoute = PublicRouteImport.update({
+  id: '/_public',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicIndexRoute = PublicIndexRouteImport.update({
@@ -37,24 +37,9 @@ const PublicIndexRoute = PublicIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PublicRoute,
 } as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/admin/login',
-  path: '/admin/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PublicPrayerTimesRoute = PublicPrayerTimesRouteImport.update({
-  id: '/prayer-times',
-  path: '/prayer-times',
-  getParentRoute: () => PublicRoute,
-} as any)
-const PublicMonthlyTimetableRoute = PublicMonthlyTimetableRouteImport.update({
-  id: '/monthly-timetable',
-  path: '/monthly-timetable',
-  getParentRoute: () => PublicRoute,
-} as any)
-const PublicGalleryRoute = PublicGalleryRouteImport.update({
-  id: '/gallery',
-  path: '/gallery',
+const PublicAnnouncementsRoute = PublicAnnouncementsRouteImport.update({
+  id: '/announcements',
+  path: '/announcements',
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicEventsRoute = PublicEventsRouteImport.update({
@@ -62,26 +47,35 @@ const PublicEventsRoute = PublicEventsRouteImport.update({
   path: '/events',
   getParentRoute: () => PublicRoute,
 } as any)
-const PublicAnnouncementsRoute = PublicAnnouncementsRouteImport.update({
-  id: '/announcements',
-  path: '/announcements',
+const PublicGalleryRoute = PublicGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => PublicRoute,
+} as any)
+const PublicMonthlyTimetableRoute = PublicMonthlyTimetableRouteImport.update({
+  id: '/monthly-timetable',
+  path: '/monthly-timetable',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicPrayerTimesRoute = PublicPrayerTimesRouteImport.update({
+  id: '/prayer-times',
+  path: '/prayer-times',
+  getParentRoute: () => PublicRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminAdministratorIndexRoute = AdminAdministratorIndexRouteImport.update({
   id: '/administrator/',
   path: '/administrator/',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAdministratorPrayerTimesRoute =
-  AdminAdministratorPrayerTimesRouteImport.update({
-    id: '/administrator/prayer-times',
-    path: '/administrator/prayer-times',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminAdministratorGalleryRoute =
-  AdminAdministratorGalleryRouteImport.update({
-    id: '/administrator/gallery',
-    path: '/administrator/gallery',
+const AdminAdministratorAnnouncementsRoute =
+  AdminAdministratorAnnouncementsRouteImport.update({
+    id: '/administrator/announcements',
+    path: '/administrator/announcements',
     getParentRoute: () => AdminRoute,
   } as any)
 const AdminAdministratorEventsRoute =
@@ -90,10 +84,16 @@ const AdminAdministratorEventsRoute =
     path: '/administrator/events',
     getParentRoute: () => AdminRoute,
   } as any)
-const AdminAdministratorAnnouncementsRoute =
-  AdminAdministratorAnnouncementsRouteImport.update({
-    id: '/administrator/announcements',
-    path: '/administrator/announcements',
+const AdminAdministratorGalleryRoute =
+  AdminAdministratorGalleryRouteImport.update({
+    id: '/administrator/gallery',
+    path: '/administrator/gallery',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminAdministratorPrayerTimesRoute =
+  AdminAdministratorPrayerTimesRouteImport.update({
+    id: '/administrator/prayer-times',
+    path: '/administrator/prayer-times',
     getParentRoute: () => AdminRoute,
   } as any)
 
@@ -197,18 +197,18 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_public': {
-      id: '/_public'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof PublicRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_admin': {
       id: '/_admin'
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public': {
+      id: '/_public'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PublicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_public/': {
@@ -218,32 +218,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicIndexRouteImport
       parentRoute: typeof PublicRoute
     }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/admin/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_public/prayer-times': {
-      id: '/_public/prayer-times'
-      path: '/prayer-times'
-      fullPath: '/prayer-times'
-      preLoaderRoute: typeof PublicPrayerTimesRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/monthly-timetable': {
-      id: '/_public/monthly-timetable'
-      path: '/monthly-timetable'
-      fullPath: '/monthly-timetable'
-      preLoaderRoute: typeof PublicMonthlyTimetableRouteImport
-      parentRoute: typeof PublicRoute
-    }
-    '/_public/gallery': {
-      id: '/_public/gallery'
-      path: '/gallery'
-      fullPath: '/gallery'
-      preLoaderRoute: typeof PublicGalleryRouteImport
+    '/_public/announcements': {
+      id: '/_public/announcements'
+      path: '/announcements'
+      fullPath: '/announcements'
+      preLoaderRoute: typeof PublicAnnouncementsRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/events': {
@@ -253,12 +232,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicEventsRouteImport
       parentRoute: typeof PublicRoute
     }
-    '/_public/announcements': {
-      id: '/_public/announcements'
-      path: '/announcements'
-      fullPath: '/announcements'
-      preLoaderRoute: typeof PublicAnnouncementsRouteImport
+    '/_public/gallery': {
+      id: '/_public/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof PublicGalleryRouteImport
       parentRoute: typeof PublicRoute
+    }
+    '/_public/monthly-timetable': {
+      id: '/_public/monthly-timetable'
+      path: '/monthly-timetable'
+      fullPath: '/monthly-timetable'
+      preLoaderRoute: typeof PublicMonthlyTimetableRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/prayer-times': {
+      id: '/_public/prayer-times'
+      path: '/prayer-times'
+      fullPath: '/prayer-times'
+      preLoaderRoute: typeof PublicPrayerTimesRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_admin/administrator/': {
       id: '/_admin/administrator/'
@@ -267,18 +267,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdministratorIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/_admin/administrator/prayer-times': {
-      id: '/_admin/administrator/prayer-times'
-      path: '/administrator/prayer-times'
-      fullPath: '/administrator/prayer-times'
-      preLoaderRoute: typeof AdminAdministratorPrayerTimesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/_admin/administrator/gallery': {
-      id: '/_admin/administrator/gallery'
-      path: '/administrator/gallery'
-      fullPath: '/administrator/gallery'
-      preLoaderRoute: typeof AdminAdministratorGalleryRouteImport
+    '/_admin/administrator/announcements': {
+      id: '/_admin/administrator/announcements'
+      path: '/administrator/announcements'
+      fullPath: '/administrator/announcements'
+      preLoaderRoute: typeof AdminAdministratorAnnouncementsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/administrator/events': {
@@ -288,11 +281,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdministratorEventsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/_admin/administrator/announcements': {
-      id: '/_admin/administrator/announcements'
-      path: '/administrator/announcements'
-      fullPath: '/administrator/announcements'
-      preLoaderRoute: typeof AdminAdministratorAnnouncementsRouteImport
+    '/_admin/administrator/gallery': {
+      id: '/_admin/administrator/gallery'
+      path: '/administrator/gallery'
+      fullPath: '/administrator/gallery'
+      preLoaderRoute: typeof AdminAdministratorGalleryRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/administrator/prayer-times': {
+      id: '/_admin/administrator/prayer-times'
+      path: '/administrator/prayer-times'
+      fullPath: '/administrator/prayer-times'
+      preLoaderRoute: typeof AdminAdministratorPrayerTimesRouteImport
       parentRoute: typeof AdminRoute
     }
   }
